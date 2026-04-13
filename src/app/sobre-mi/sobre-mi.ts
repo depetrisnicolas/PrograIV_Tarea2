@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { GithubApi } from '../services/github-api';
 
 @Component({
   selector: 'app-sobre-mi',
@@ -6,4 +7,10 @@ import { Component } from '@angular/core';
   templateUrl: './sobre-mi.html',
   styleUrl: './sobre-mi.css',
 })
-export class SobreMi {}
+export class SobreMi {
+  githubService = inject(GithubApi);
+
+  ngOnInit(){
+    this.githubService.obtenerUsuarioGithub();
+  }
+}

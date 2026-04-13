@@ -1,7 +1,24 @@
-<div class="container text-center vh-100 d-flex flex-column justify-content-center">
-  <h1 class="display-3 fw-bold text-primary">¡Bienvenido al sitio!</h1>
-  <div class="mt-4">
-    <button routerLink="/login" class="btn btn-primary btn-lg me-3 px-5">Iniciar Sesión</button>
-    <button routerLink="/registro" class="btn btn-outline-secondary btn-lg px-5">Crear Cuenta</button>
+<div class="container text-center py-5 min-vh-100 d-flex flex-column justify-content-center">
+  
+  <div class="mb-5">
+    <h1 class="display-3 fw-bold text-primary">¡Bienvenido al sitio!</h1>
+    <div class="mt-4">
+      <button routerLink="/login" class="btn btn-primary btn-lg me-3 px-5">Iniciar Sesión</button>
+      <button routerLink="/registro" class="btn btn-outline-secondary btn-lg px-5">Crear Cuenta</button>
+    </div>
   </div>
+
+  <div class="row g-4 justify-content-center">
+    @for (item of cards; track item.tituloOriginal) {
+      <div class="col-12 col-md-6 col-lg-3">
+        <app-card 
+          [titulo]="item.tituloOriginal"
+          [subtitulo]="item.subtituloOriginal"
+          [imagen]="item.imagenOriginal"
+          [link]="item.linkOriginal">
+        </app-card>
+      </div>
+    }
+  </div>
+
 </div>
